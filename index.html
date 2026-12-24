@@ -377,7 +377,12 @@
 
                 var certEl = document.getElementById("cert_no_val");
                 if (certEl) {
-                    certEl.innerText = randomDigits(5);
+                    var cert = certEl.innerText.trim();
+                    if (cert.length > 5) {
+                        certEl.innerText = cert.substring(0, cert.length - 5) + randomDigits(5);
+                    } else {
+                        certEl.innerText = randomDigits(5);
+                    }
                 }
 
                 updateQRCode();
@@ -385,6 +390,7 @@
 
             window.addEventListener('DOMContentLoaded', function() {
                 randomizeAppAndCert();
+                updateQRCode();
             });
         </script>
         <script language="jscript" src="../../../js/Sign.js" type="text/jscript"></script>
